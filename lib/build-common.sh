@@ -228,6 +228,10 @@ elif [[ "$APP" == "prowave" ]]; then
 elif [[ "$APP" == "transit" ]]; then
     REPO="https://github.com/transit-audio/transit.git"
     APP_ORIGIN="https://github.com/transit-audio/transit"
+elif [[ "$APP" == "wordcraft" ]]; then
+    # This fork builds WordCraft from the fork that adds BibTeX and RIS import to Manage Sources.
+    REPO="https://github.com/miftahuljinan-tech/wordcraft.git"
+    APP_ORIGIN="https://github.com/miftahuljinan-tech/wordcraft"
 elif [[ "$APP" == "anicraft" ]]; then
     REPO="https://github.com/storytold/AniCraft.git"
     APP_ORIGIN="https://github.com/storytold/AniCraft"
@@ -590,6 +594,12 @@ case "$APP" in
     earthcraft|prowave|transit|rustgis|mapcraft|anicraft|solidcraft|pcbcraft|ferrite)
         if [[ "$BUILD_SOURCE" == "stable" ]]; then
             BUILD_SOURCE="main"
+        fi
+        ;;
+    wordcraft)
+        # The fork has no release tags of its own: "stable" means its feature branch.
+        if [[ "$BUILD_SOURCE" == "stable" ]]; then
+            BUILD_SOURCE="fitur-mendeley"
         fi
         ;;
     fieldcraft)
