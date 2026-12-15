@@ -97,6 +97,11 @@ resolve_app_catalog() {
     elif [[ "$app" == "transit" ]]; then
         REPO="https://github.com/transit-audio/transit.git"
         APP_ORIGIN="https://github.com/transit-audio/transit"
+    elif [[ "$app" == "wordcraft" ]]; then
+        # WordCraft Plus is built from the miftahuljinan-tech fork: WordCraft v0.20.1 plus
+        # BibTeX and RIS import in Manage Sources (branch fitur-impor-bib-0201).
+        REPO="https://github.com/miftahuljinan-tech/wordcraft.git"
+        APP_ORIGIN="https://github.com/miftahuljinan-tech/wordcraft"
     elif [[ "$app" == "anicraft" ]]; then
         REPO="https://github.com/storytold/AniCraft.git"
         APP_ORIGIN="https://github.com/storytold/AniCraft"
@@ -154,7 +159,7 @@ resolve_app_catalog() {
         # lib/deckcraft_*.sh sudah diuji. Naikkan hanya setelah tambalannya diport.
         wordcraft)
             if [[ "$BUILD_SOURCE" == "stable" ]]; then
-                BUILD_SOURCE="v0.20.1"
+                BUILD_SOURCE="fitur-impor-bib-0201"
             fi
             ;;
         deckcraft)
